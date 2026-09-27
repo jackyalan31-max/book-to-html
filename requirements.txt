@@ -1,0 +1,4 @@
+ebooklib>=0.18
+beautifulsoup4>=4.12
+# GPL-3.0-only. Unpacks unencrypted MOBI. Personal use is fine; see README.
+mobi>=0.4

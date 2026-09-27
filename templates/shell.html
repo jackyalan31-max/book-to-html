@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="__UI__" data-theme="__THEME__" data-mode="__MODE__" data-dark="__DARK__">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>__TITLE__</title>
+  <style>
+__CSS__
+  </style>
+  <script>
+    try {
+      var saved = localStorage.getItem("b2h-dark");
+      if (saved === "0" || saved === "1") document.documentElement.dataset.dark = saved;
+      var ui = localStorage.getItem("b2h-ui");
+      if (ui === "zh" || ui === "en") document.documentElement.lang = ui;
+    } catch (err) {}
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" id="brand"></div>
+    <div class="top-actions">
+      <button class="btn" id="lang" type="button"></button>
+      <button class="btn" id="dark" type="button"></button>
+      <button class="btn" id="print" type="button"></button>
+      <div class="menu" id="export-menu">
+        <button class="btn" id="export" type="button"></button>
+        <div>
+          <button class="btn" id="export-json" type="button"></button>
+          <button class="btn" id="export-md" type="button"></button>
+          <button class="btn" id="export-html" type="button"></button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <button class="book-btn" id="book" type="button" aria-expanded="false">
+          <span class="book-3d">
+            <span class="spine-edge"></span>
+            <span class="pages"></span>
+            <span class="front" id="front">
+              <em class="cover-title" id="cover-title"></em>
+            </span>
+          </span>
+        </button>
+        <p class="book-caption" id="book-caption"></p>
+        <p class="epigraph" id="epigraph" hidden></p>
+      </div>
+      <div class="meta">
+        <h1 id="doc-title"></h1>
+        <p class="byline" id="byline"></p>
+        <p class="speech" id="speech" hidden></p>
+        <p class="notice" id="notice"></p>
+      </div>
+    </section>
+    <form class="searchbar" id="searchbar">
+      <input class="text-input" id="search" type="search" autocomplete="off">
+    </form>
+    <div class="layout">
+      <nav class="toc" id="toc"></nav>
+      <article id="content"></article>
+    </div>
+  </div>
+  <script id="book-data" type="application/json">__BOOK_JSON__</script>
+  <script>
+__JS__
+  </script>
+</body>
+</html>

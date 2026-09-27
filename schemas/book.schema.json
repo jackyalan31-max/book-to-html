@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/book-to-html/book.schema.json",
+  "title": "Book brief",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["metadata", "cover", "toc", "chapters", "full_text", "content_policy", "detected_features"],
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "author", "language"],
+      "properties": {
+        "title": { "type": "string" },
+        "author": { "type": "string" },
+        "language": { "type": "string" },
+        "publisher": { "type": "string" },
+        "year": { "type": "string" },
+        "isbn": { "type": "string" },
+        "description": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "cover": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["exists"],
+      "properties": {
+        "exists": { "type": "boolean" },
+        "media_type": { "type": "string" },
+        "base64": { "type": "string", "description": "Empty in the brief file. Bytes live in the sibling cover JSON." }
+      }
+    },
+    "toc": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "level"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "level": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "chapters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "level", "excerpt", "content", "word_count"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "level": { "type": "integer", "minimum": 1 },
+          "excerpt": { "type": "string" },
+          "content": { "type": "string", "description": "Empty unless this file is a full-text body." },
+          "word_count": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "full_text": { "type": "string", "description": "Empty in the brief. Joined chapter text lives in the body file." },
+    "content_policy": { "type": "string", "enum": ["excerpt", "full"] },
+    "detected_features": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dialogue_ratio", "has_code", "has_formula", "has_exercises", "has_terms", "possible_genre", "suggested_mode", "suggested_theme"],
+      "properties": {
+        "dialogue_ratio": { "type": "number", "minimum": 0, "maximum": 1 },
+        "has_code": { "type": "boolean" },
+        "has_formula": { "type": "boolean" },
+        "has_exercises": { "type": "boolean" },
+        "has_terms": { "type": "boolean" },
+        "possible_genre": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "label_zh", "label_en", "score", "suggested_mode", "suggested_theme"],
+            "properties": {
+              "id": { "type": "string" },
+              "label_zh": { "type": "string" },
+              "label_en": { "type": "string" },
+              "score": { "type": "number" },
+              "suggested_mode": { "type": "string" },
+              "suggested_theme": { "type": "string" }
+            }
+          }
+        },
+        "suggested_mode": { "type": "string" },
+        "suggested_theme": { "type": "string" }
+      }
+    }
+  }
+}

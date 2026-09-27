@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="zh" data-theme="vintage" data-mode="novel" data-dark="0">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alice's Adventures in Wonderland</title>
+  <style>
+:root {
+  --bg: #f4f0e6;
+  --paper: #fffdf8;
+  --ink: #1c1915;
+  --muted: #5c564c;
+  --line: #e4d9c8;
+  --accent: #8c3a2f;
+  --cover: #6e2f3a;
+  --cover-2: #3d1c22;
+  --spine: #2a1218;
+  --gold: #d7c39a;
+  --shadow: 0 18px 40px rgba(40, 24, 12, 0.18);
+  --font-body: Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif;
+  --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  --sway: 2.4deg;
+  --sway-time: 5.4s;
+  --radius: 14px;
+  color-scheme: light;
+}
+
+html[data-theme="minimal"] {
+  --bg: #f7f7f5;
+  --paper: #ffffff;
+  --ink: #161616;
+  --muted: #5f5f5f;
+  --line: #e6e6e6;
+  --accent: #161616;
+  --cover: #222222;
+  --cover-2: #111111;
+  --spine: #0c0c0c;
+  --gold: #d8d8d8;
+  --sway: 0deg;
+}
+html[data-theme="academic"] {
+  --bg: #eef1f4;
+  --paper: #ffffff;
+  --ink: #1c2834;
+  --muted: #5d6b7a;
+  --line: #d5dee6;
+  --accent: #1e3a5f;
+  --cover: #1e3a5f;
+  --cover-2: #14283f;
+  --spine: #0e1c2e;
+  --gold: #c5d0dc;
+  --sway: 1deg;
+  --sway-time: 8s;
+}
+html[data-theme="vintage"] {
+  --bg: #efe4d0;
+  --paper: #fbf6ec;
+  --ink: #2a2118;
+  --muted: #6e6256;
+  --line: #e2d3bc;
+  --accent: #9a3b2f;
+  --cover: #1f4d5c;
+  --cover-2: #143640;
+  --spine: #0e242c;
+  --gold: #e0c48a;
+  --sway: 3deg;
+}
+html[data-theme="journal"] {
+  --bg: #f3e6cf;
+  --paper: #fffaf1;
+  --ink: #3a2e24;
+  --muted: #7a6856;
+  --line: #eadcc6;
+  --accent: #c47b4a;
+  --cover: #8d5a3c;
+  --cover-2: #5e3a26;
+  --spine: #3e2618;
+  --gold: #f0d7b0;
+  --sway: 2.2deg;
+}
+html[data-theme="tech"] {
+  --bg: #0f1419;
+  --paper: #171e26;
+  --ink: #e6edf3;
+  --muted: #9aa7b2;
+  --line: #2a3642;
+  --accent: #3ee0b0;
+  --cover: #0e3b3a;
+  --cover-2: #082624;
+  --spine: #061816;
+  --gold: #8ef0d2;
+  --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  --sway: 1.4deg;
+  --sway-time: 3.8s;
+  color-scheme: dark;
+}
+html[data-theme="warm"] {
+  --bg: #f8efe6;
+  --paper: #fff9f3;
+  --ink: #3d2c29;
+  --muted: #8a6f68;
+  --line: #f0ddd2;
+  --accent: #d06a45;
+  --cover: #c46b4a;
+  --cover-2: #8d4030;
+  --spine: #6a2e22;
+  --gold: #f3d2b8;
+  --sway: 2deg;
+}
+html[data-theme="dark"] {
+  --bg: #12110f;
+  --paper: #1c1a17;
+  --ink: #f3ead7;
+  --muted: #b4a894;
+  --line: #34302a;
+  --accent: #d4b483;
+  --cover: #2a2118;
+  --cover-2: #16130f;
+  --spine: #0e0c0a;
+  --gold: #e6d3ae;
+  --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  --sway: 2deg;
+  --sway-time: 7s;
+  color-scheme: dark;
+}
+
+html[data-dark="1"]:not([data-theme="tech"]):not([data-theme="dark"]) {
+  --bg: #141311;
+  --paper: #1e1c19;
+  --ink: #f4efe6;
+  --muted: #c3b8a8;
+  --line: #3a342c;
+  --shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+  color-scheme: dark;
+}
+html[data-dark="0"][data-theme="tech"],
+html[data-dark="0"][data-theme="dark"] {
+  --bg: #f4f1ea;
+  --paper: #fffdf8;
+  --ink: #1c1915;
+  --muted: #5c564c;
+  --line: #e4d9c8;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 500px at 10% -10%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%),
+    var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  line-height: 1.5;
+}
+body[data-mode="journal"],
+html[data-theme="journal"] body {
+  background-image:
+    radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent) 1px, transparent 1px),
+    radial-gradient(1200px 500px at 10% -10%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%);
+  background-size: 18px 18px, auto;
+  background-color: var(--bg);
+}
+
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 22px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.brand { font-weight: 650; letter-spacing: 0.01em; }
+.top-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn, .text-input, .note, .record-form input, .quiz-form input {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 999px;
+  padding: 8px 14px;
+}
+.btn.primary { background: var(--accent); color: white; border-color: transparent; }
+html[data-theme="minimal"] .btn.primary { color: white; }
+.menu { position: relative; }
+.menu > div {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  display: none;
+  min-width: 180px;
+  padding: 8px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+.menu.open > div { display: grid; gap: 6px; }
+.menu .btn { width: 100%; border-radius: 10px; text-align: left; }
+
+.wrap { width: min(1080px, calc(100% - 32px)); margin: 0 auto; }
+.hero {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 36px;
+  align-items: center;
+  padding: 36px 0 12px;
+}
+.book-btn {
+  display: block;
+  width: 220px;
+  height: 320px;
+  margin: 0;
+  padding: 10px 0 0;
+  border: 0;
+  background: transparent;
+  perspective: 1200px;
+}
+.book-3d {
+  display: block;
+  position: relative;
+  width: 180px;
+  height: 270px;
+  margin: 0 auto;
+  transform-style: preserve-3d;
+  animation: sway var(--sway-time) ease-in-out infinite;
+  transform-origin: center bottom;
+}
+html[data-theme="minimal"] .book-3d { animation: none; }
+.book-btn.is-open .book-3d { animation: none; }
+.pages, .front, .spine-edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+.pages {
+  left: 16px;
+  right: 0;
+  background:
+    linear-gradient(90deg, #d9d0c2, transparent 10px),
+    repeating-linear-gradient(var(--paper) 0 3px, #e7dece 3px 4px);
+  border-radius: 0 6px 6px 0;
+  box-shadow: var(--shadow);
+}
+.front {
+  left: 14px;
+  right: 0;
+  border-radius: 2px 8px 8px 2px;
+  box-shadow: inset 0 0 0 10px color-mix(in srgb, var(--gold) 55%, transparent);
+  transform-origin: left center;
+  transition: transform 0.7s cubic-bezier(.2, .7, .2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 16px 28px 20px;
+  overflow: hidden;
+  backface-visibility: hidden;
+  background-color: var(--cover);
+  background-image: linear-gradient(160deg, color-mix(in srgb, white 16%, var(--cover)), var(--cover) 32%, var(--cover-2));
+}
+.book-btn.is-open .front { transform: rotateY(-155deg); }
+.cover-title {
+  position: relative;
+  z-index: 1;
+  color: var(--gold);
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-style: normal;
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+}
+.cover-img {
+  position: absolute;
+  inset: 12px;
+  width: calc(100% - 24px);
+  height: calc(100% - 24px);
+  object-fit: cover;
+  border-radius: 2px;
+}
+.motif-img {
+  display: block;
+  width: 112px;
+  height: auto;
+  margin: 14px 0 0;
+  border-radius: 10px;
+}
+.spine-edge {
+  left: 0;
+  width: 16px;
+  background: linear-gradient(90deg, var(--spine), color-mix(in srgb, var(--cover) 70%, white));
+  border-radius: 3px 0 0 3px;
+  box-shadow: var(--shadow);
+}
+.book-caption {
+  margin: 10px 0 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+.speech {
+  min-height: 4.5em;
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.6;
+}
+.speech[hidden] { display: none; }
+.meta h1 { margin: 0 0 8px; font-family: var(--font-body); font-size: clamp(32px, 4vw, 52px); line-height: 1.15; }
+.byline, .notice, .hint { color: var(--muted); }
+.notice {
+  margin-top: 16px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--accent);
+  background: color-mix(in srgb, var(--paper) 80%, transparent);
+}
+
+.searchbar { display: flex; gap: 8px; margin: 18px 0; }
+.text-input { flex: 1; border-radius: 12px; }
+.layout { display: grid; grid-template-columns: 220px 1fr; gap: 28px; padding-bottom: 64px; }
+.toc {
+  position: sticky;
+  top: 72px;
+  align-self: start;
+  max-height: calc(100vh - 96px);
+  overflow: auto;
+  padding-right: 8px;
+}
+.toc a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  padding: 6px 0;
+  border-bottom: 1px solid transparent;
+}
+.toc a:hover { color: var(--accent); }
+.toc h2, .chapter h2, .panel h2 { font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; font-family: var(--font-ui); }
+.chapter, .panel {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 8px 18px 18px;
+  margin-bottom: 16px;
+}
+.chapter summary, .panel summary { cursor: pointer; padding: 10px 0; font-family: var(--font-body); font-size: 22px; }
+.chapter summary .count { display: block; color: var(--muted); font-family: var(--font-ui); font-size: 12px; letter-spacing: 0.04em; }
+.prose { font-family: var(--font-body); font-size: 18px; line-height: 1.75; max-width: 68ch; }
+.prose p { margin: 0 0 0.95em; text-indent: 2em; }
+.prose p.excerpt-flag { margin: 0 0 1.1em; text-indent: 0; }
+.gloss { margin-top: 1.4em; }
+.gloss summary { cursor: pointer; font-family: var(--font-ui); font-size: 14px; letter-spacing: 0.12em; color: var(--accent); }
+.quiz-block { margin-top: 1.4em; padding-top: 0.4em; border-top: 1px solid var(--line); }
+.quiz-block h3 { font-family: var(--font-ui); font-size: 14px; letter-spacing: 0.08em; }
+.prose h3.front-label {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: none;
+  color: var(--accent);
+  margin: 1.2em 0 0.4em;
+}
+.epigraph {
+  margin: 10px 0 0;
+  max-width: 34ch;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-style: italic;
+  line-height: 1.55;
+}
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: min(440px, 100%);
+  margin: 12px auto 22px;
+  color: var(--accent);
+}
+.ornament .arm {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent));
+}
+.ornament .arm.right { background: linear-gradient(90deg, var(--accent), transparent); }
+.ornament .mark {
+  flex: none;
+  font-size: 18px;
+  letter-spacing: 0.28em;
+  line-height: 1;
+}
+.ornament-rule .arm {
+  height: 1px;
+  box-shadow: 0 5px 0 color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.ornament-rule .mark { font-size: 20px; }
+.ornament-flame .arm {
+  height: 2px;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 65%, transparent);
+}
+.ornament-flame .mark {
+  font-size: 26px;
+  letter-spacing: 0.42em;
+  text-shadow: 0 0 16px color-mix(in srgb, var(--accent) 75%, transparent);
+}
+.ornament-dots .mark { font-size: 14px; letter-spacing: 0.2em; }
+.epigraph-mark { margin: 14px 0 8px; width: min(280px, 100%); }
+.epigraph-mark .mark { font-size: 16px; }
+.ornament-flame.epigraph-mark .mark { font-size: 20px; }
+html[data-pattern="dots"] body {
+  background-image:
+    radial-gradient(circle, color-mix(in srgb, var(--accent) 28%, transparent) 1px, transparent 1.2px),
+    radial-gradient(1200px 500px at 10% -10%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%);
+  background-size: 18px 18px, auto;
+}
+html[data-pattern="lines"] body {
+  background-image:
+    repeating-linear-gradient(
+      transparent,
+      transparent 27px,
+      color-mix(in srgb, var(--accent) 18%, transparent) 28px
+    );
+  background-attachment: fixed;
+}
+html[data-pattern="flame"] body {
+  background-image:
+    radial-gradient(520px 280px at 100% -8%, color-mix(in srgb, var(--accent) 34%, transparent), transparent 70%),
+    radial-gradient(380px 220px at 0% 100%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 68%);
+}
+.study {
+  margin: 8px 0 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 10%, var(--paper));
+}
+.study p { margin: 0 0 0.7em; }
+.note, .record-form input, .quiz-form input { width: 100%; border-radius: 12px; }
+.note { min-height: 96px; resize: vertical; display: block; margin-top: 8px; }
+.field { display: grid; gap: 6px; margin-bottom: 8px; font-size: 14px; }
+.record, .quiz-item {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.choice { display: flex; gap: 8px; align-items: flex-start; margin: 4px 0; }
+.ok { color: #1f7a45; }
+.bad { color: #a12622; }
+.notes-print { display: none; white-space: pre-wrap; }
+.hidden { display: none !important; }
+
+@keyframes sway {
+  0%, 100% { transform: rotate(calc(var(--sway) * -1)) translateY(0); }
+  50% { transform: rotate(var(--sway)) translateY(-8px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .book-3d { animation: none; }
+  .front { transition: none; }
+}
+@media (max-width: 800px) {
+  .hero, .layout { grid-template-columns: 1fr; }
+  .toc { position: static; max-height: none; }
+  .book-btn { margin: 0 auto; }
+}
+@media print {
+  .topbar, .hero, .searchbar, .record-form, .quiz-form, .note, .btn { display: none !important; }
+  body { background: white; color: black; }
+  .chapter, .panel { break-inside: avoid; border: 0; }
+  .notes-print { display: block; }
+  details.chapter, details.chapter > * { display: block !important; }
+  .wrap { width: auto; }
+}
+
+  </style>
+  <script>
+    try {
+      var saved = localStorage.getItem("b2h-dark");
+      if (saved === "0" || saved === "1") document.documentElement.dataset.dark = saved;
+      var ui = localStorage.getItem("b2h-ui");
+      if (ui === "zh" || ui === "en") document.documentElement.lang = ui;
+    } catch (err) {}
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" id="brand"></div>
+    <div class="top-actions">
+      <button class="btn" id="lang" type="button"></button>
+      <button class="btn" id="dark" type="button"></button>
+      <button class="btn" id="print" type="button"></button>
+      <div class="menu" id="export-menu">
+        <button class="btn" id="export" type="button"></button>
+        <div>
+          <button class="btn" id="export-json" type="button"></button>
+          <button class="btn" id="export-md" type="button"></button>
+          <button class="btn" id="export-html" type="button"></button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <button class="book-btn" id="book" type="button" aria-expanded="false">
+          <span class="book-3d">
+            <span class="spine-edge"></span>
+            <span class="pages"></span>
+            <span class="front" id="front">
+              <em class="cover-title" id="cover-title"></em>
+            </span>
+          </span>
+        </button>
+        <p class="book-caption" id="book-caption"></p>
+        <p class="epigraph" id="epigraph" hidden></p>
+      </div>
+      <div class="meta">
+        <h1 id="doc-title"></h1>
+        <p class="byline" id="byline"></p>
+        <p class="speech" id="speech" hidden></p>
+        <p class="notice" id="notice"></p>
+      </div>
+    </section>
+    <form class="searchbar" id="searchbar">
+      <input class="text-input" id="search" type="search" autocomplete="off">
+    </form>
+    <div class="layout">
+      <nav class="toc" id="toc"></nav>
+      <article id="content"></article>
+    </div>
+  </div>
+  <script id="book-data" type="application/json">{"metadata": {"title": "Alice's Adventures in Wonderland", "author": "Lewis Carroll", "language": "", "publisher": "", "year": "1865", "isbn": "", "description": "", "tags": []}, "cover": {"exists": false, "media_type": "", "base64": ""}, "motif": {"exists": false, "media_type": "", "base64": ""}, "chapters": [{"id": "chapter-1", "title": "CHAPTER I. Down the Rabbit-Hole", "level": 1, "word_count": 2162, "text": "Alice was beginning to get very tired of sitting by her sister on the \nbank, and of having nothing to do: once or twice she had peeped into \nthe book her sister was reading, but it had no pictures or \nconversations in it, \"and what is the use of a book,\" thought Alice \n\"without pictures or conversations?\" \n \nSo she was considering in her own mind (as well as she could, for the \nhot day made her feel very sleepy and stupid), whether the pleasure of \nmaking a daisy-chain would be worth the trouble of getting up and \npicking the daisies, when suddenly a White Rabbit with pink eyes ran \nclose by her. \n \nThere was nothing so very remarkable in that; nor did Alice think it \nso very much out of the way to hear the Rabbit say to itself, \"Oh \ndear! Oh dear! I shall be late!\" (when she thought it over afterwards, \nit occurred to her that she ought to have wondered at this, but at the \ntime it all seemed quite natural); but when the Rabbit actually took a \nwatch out of its waistcoat-pocket, and looked at it, and then hurried \non, Alice started to her feet, for it flashed across her mind that she \nhad never before seen a rabbit with either a waistcoat-pocket, or a \nwatch to take out of it, and burning with curiosity, she ran across the \nfield after it, and fortunately was just in time to see it pop down a \nlarge rabbit-hole under the hedge. \n \nIn another moment down went Alice after it, never once considering how \nin the world she was to get out again. \n \nThe rabbit-hole went straight on like a tunnel for some way, and then \ndipped suddenly down, so suddenly that Alice had not a moment to think \nabout stopping herself before she found herself falling down a very \ndeep well. \n \nEither the well was very deep, or she fell very slowly, for she had \nplenty of time as she went down to look about her and to wonder what \nwas going to happen next. First, she tried to look down and make out \nwhat she was coming to, but it was too dark to see anything; then she \nlooked at the sides of the well, and noticed that they were filled with \ncupboards and book-shelves; here and there she saw maps and pictures \nhung upon pegs. She took down a jar from one of the shelves as she \npassed; it was labelled \"ORANGE MARMALADE\", but to her great \ndisappointment it was empty: she did not like to drop the jar for fear \nof killing somebody underneath, so managed to put it into one of the \ncupboards as she fell past it. \n \n\"Well!\" thought Alice to herself, \"after such a fall as this, I shall \nthink nothing of tumbling down stairs! How brave they'll all think me \nat home! Why, I wouldn't say anything about it, even if I fell off the \ntop of the house!\" (Which was very likely true.) \n \nDown, down, down. Would the fall never come to an end? \"I wonder how \nmany miles I've fallen by this time?\" she said aloud. \"I must be \ngetting somewhere near the centre of the earth. Let me see: that would \nbe four thousand miles down, I think—\" (for, you see, Alice had learnt \nseveral things of this sort in her lessons in the schoolroom, and \nthough this was not a very good opportunity for showing off her \nknowledge, as there was no one to listen to her, still it was good \npractice to say it over) \"—yes, that's about the right distance—but \nthen I wonder what Latitude or Longitude I've got to?\" (Alice had no \nidea what Latitude was, or Longitude either, but thought they were nice \ngrand words to say.) \n \nPresently she began again. \"I wonder if I shall fall right through \nthe earth! How funny it'll seem to come out among the people that walk \nwith their heads downward! The Antipathies, I think—\" (she was rather \nglad there was no one listening, this time, as it didn't sound at all \nthe right word) \"—but I shall have to ask them what the name of the \ncountry is, you know. Please, Ma'am, is this New Zealand or Australia?\" \n(and she tried to curtsey as she spoke—fancy curtseying as you're \nfalling through the air! Do you think you could manage it?) \"And what \nan ignorant little girl she'll think me for asking! No, it'll never do \nto ask: perhaps I shall see it written up somewhere.\" \n \nDown, down, down. There was nothing else to do, so Alice soon began \ntalking again. \"Dinah'll miss me very much to-night, I should think!\" \n(Dinah was the cat.) \"I hope they'll remember her saucer of milk at \ntea-time. Dinah my dear! I wish you were down here with me! There are \nno mice in the air, I'm afraid, but you might catch a bat, and that's \nvery like a mouse, you know. But do cats eat bats, I wonder?\" And here \nAlice began to get rather sleepy, and went on saying to herself, in a \ndreamy sort of way, \"Do cats eat bats? Do cats eat bats?\" and \nsometimes, \"Do bats eat cats?\" for, you see, as she couldn't answer \neither question, it didn't much matter which way she put it. She felt \nthat she was dozing off, and had just begun to dream that she was \nwalking hand in hand with Dinah, and saying to her very earnestly, \n\"Now, Dinah, tell me the truth: did you ever eat a bat?\" when suddenly, \nthump! thump! down she came upon a heap of sticks and dry leaves, and \nthe fall was over. \n \nAlice was not a bit hurt, and she jumped up on to her feet in a moment: \nshe looked up, but it was all dark overhead; before her was another \nlong passage, and the White Rabbit was still in sight, hurrying down \nit. There was not a moment to be lost: away went Alice like the wind, \nand was just in time to hear it say, as it turned a corner, \"Oh my ears \nand whiskers, how late it's getting!\" She was close behind it when she \nturned the corner, but the Rabbit was no longer to be seen: she found \nherself in a long, low hall, which was lit up by a row of lamps hanging \nfrom the roof. \n \nThere were doors all round the hall, but they were all locked; and when \nAlice had been all the way down one side and up the other, trying every \ndoor, she walked sadly down the middle, wondering how she was ever to \nget out again. \n \nSuddenly she came upon a little three-legged table, all made of solid \nglass; there was nothing on it except a tiny golden key, and Alice's \nfirst thought was that it might belong to one of the doors of the hall; \nbut, alas! either the locks were too large, or the key was too small, \nbut at any rate it would not open any of them. However, on the second \ntime round, she came upon a low curtain she had not noticed before, and \nbehind it was a little door about fifteen inches high: she tried the \nlittle golden key in the lock, and to her great delight it fitted! \n \nAlice opened the door and found that it led into a small passage, not \nmuch larger than a rat-hole: she knelt down and looked along the \npassage into the loveliest garden you ever saw. How she longed to get \nout of that dark hall, and wander about among those beds of bright \nflowers and those cool fountains, but she could not even get her head \nthrough the doorway; \"and even if my head would go through,\" thought \npoor Alice, \"it would be of very little use without my shoulders. Oh, \nhow I wish I could shut up like a telescope! I think I could, if I only \nknew how to begin.\" For, you see, so many out-of-the-way things had \nhappened lately, that Alice had begun to think that very few things \nindeed were really impossible. \n \nThere seemed to be no use in waiting by the little door, so she went \nback to the table, half hoping she might find another key on it, or at \nany rate a book of rules for shutting people up like telescopes: this \ntime she found a little bottle on it, (\"which certainly was not here \nbefore,\" said Alice,) and round the neck of the bottle was a paper \nlabel, with the words \"DRINK ME,\" beautifully printed on it in large \nletters. \n \nIt was all very well to say \"Drink me,\" but the wise little Alice was \nnot going to do that in a hurry. \"No, I'll look first,\" she said, \n\"and see whether it's marked 'poison' or not\"; for she had read \nseveral nice little histories about children who had got burnt, and \neaten up by wild beasts and other unpleasant things, all because they \nwould not remember the simple rules their friends had taught them: \nsuch as, that a red-hot poker will burn you if you hold it too long; \nand that if you cut your finger very deeply with a knife, it usually \nbleeds; and she had never forgotten that, if you drink much from a \nbottle marked \"poison,\" it is almost certain to disagree with you, \nsooner or later. \n \nHowever, this bottle was not marked \"poison,\" so Alice ventured to \ntaste it, and finding it very nice, (it had, in fact, a sort of mixed \nflavour of cherry-tart, custard, pine-apple, roast turkey, toffee, and \nhot buttered toast,) she very soon finished it off. \n \n* * * * * * * \n \n * * * * * * \n \n* * * * * * * \n \n \n\"What a curious feeling!\" said Alice; \"I must be shutting up like a \ntelescope.\" \n \nAnd so it was indeed: she was now only ten inches high, and her face \nbrightened up at the thought that she was now the right size for going \nthrough the little door into that lovely garden. First, however, she \nwaited for a few minutes to see if she was going to shrink any further: \nshe felt a little nervous about this; \"for it might end, you know,\" \nsaid Alice to herself, \"in my going out altogether, like a candle. I \nwonder what I should be like then?\" And she tried to fancy what the \nflame of a candle is like after the candle is blown out, for she could \nnot remember ever having seen such a thing. \n \nAfter a while, finding that nothing more happened, she decided on going \ninto the garden at once; but, alas for poor Alice! when she got to the \ndoor, she found she had forgotten the little golden key, and when she \nwent back to the table for it, she found she could not possibly reach \nit: she could see it quite plainly through the glass, and she tried her \nbest to climb up one of the legs of the table, but it was too slippery; \nand when she had tired herself out with trying, the poor little thing \nsat down and cried. \n \n\"Come, there's no use in crying like that!\" said Alice to herself, \nrather sharply; \"I advise you to leave off this minute!\" She generally \ngave herself very good advice, (though she very seldom followed it), \nand sometimes she scolded herself so severely as to bring tears into \nher eyes; and once she remembered trying to box her own ears for having \ncheated herself in a game of croquet she was playing against herself, \nfor this curious child was very fond of pretending to be two people. \n\"But it's no use now,\" thought poor Alice, \"to pretend to be two \npeople! Why, there's hardly enough of me left to make one respectable \nperson!\" \n \nSoon her eye fell on a little glass box that was lying under the table: \nshe opened it, and found in it a very small cake, on which the words \n\"EAT ME\" were beautifully marked in currants. \"Well, I'll eat it,\" said \nAlice, \"and if it makes me grow larger, I can reach the key; and if it \nmakes me grow smaller, I can creep under the door; so either way I'll \nget into the garden, and I don't care which happens!\" \n \nShe ate a little bit, and said anxiously to herself, \"Which way? Which \nway?\", holding her hand on the top of her head to feel which way it was \ngrowing, and she was quite surprised to find that she remained the same \nsize: to be sure, this generally happens when one eats cake, but Alice \nhad got so much into the way of expecting nothing but out-of-the-way \nthings to happen, that it seemed quite dull and stupid for life to go \non in the common way. \n \nSo she set to work, and very soon finished off the cake. \n \n* * * * * * * \n \n * * * * * * \n \n* * * * * * *", "is_excerpt": false, "study_note": ""}, {"id": "chapter-2", "title": "CHAPTER II. The Pool of Tears", "level": 1, "word_count": 1508, "text": "\"Curiouser and curiouser!\" cried Alice (she was so much surprised, that \nfor the moment she quite forgot how to speak good English); \"now I'm \nopening out like the largest telescope that ever was! Good-bye, feet!\" \n(for when she looked down at her feet, they seemed to be almost out of \nsight, they were getting so far off). \"Oh, my poor little feet, I \nwonder who will put on your shoes and stockings for you now, dears? I'm \nsure I shan't be able! I shall be a great deal too far off to trouble \nmyself about you: you must manage the best way you can;—but I must be \nkind to them,\" thought Alice, \"or perhaps they won't walk the way I \nwant to go! Let me see: I'll give them a new pair of boots every \nChristmas.\" \n \nAnd she went on planning to herself how she would manage it. \"They must \ngo by the carrier,\" she thought; \"and how funny it'll seem, sending \npresents to one's own feet! And how odd the directions will look! \n \n Alice's Right Foot, Esq., Hearthrug, near the Fender, (with \n Alice's love). \n \nOh dear, what nonsense I'm talking!\" \n \nJust then her head struck against the roof of the hall: in fact she was \nnow more than nine feet high, and she at once took up the little golden \nkey and hurried off to the garden door. \n \nPoor Alice! It was as much as she could do, lying down on one side, to \nlook through into the garden with one eye; but to get through was more \nhopeless than ever: she sat down and began to cry again. \n \n\"You ought to be ashamed of yourself,\" said Alice, \"a great girl like \nyou,\" (she might well say this), \"to go on crying in this way! Stop \nthis moment, I tell you!\" But she went on all the same, shedding \ngallons of tears, until there was a large pool all round her, about \nfour inches deep and reaching half down the hall. \n \nAfter a time she heard a little pattering of feet in the distance, and \nshe hastily dried her eyes to see what was coming. It was the White \nRabbit returning, splendidly dressed, with a pair of white kid gloves \nin one hand and a large fan in the other: he came trotting along in a \ngreat hurry, muttering to himself as he came, \"Oh! the Duchess, the \nDuchess! Oh! won't she be savage if I've kept her waiting!\" Alice felt \nso desperate that she was ready to ask help of any one; so, when the \nRabbit came near her, she began, in a low, timid voice, \"If you please, \nsir—\" The Rabbit started violently, dropped the white kid gloves and \nthe fan, and skurried away into the darkness as hard as he could go. \n \nAlice took up the fan and gloves, and, as the hall was very hot, she \nkept fanning herself all the time she went on talking: \"Dear, dear! How \nqueer everything is to-day! And yesterday things went on just as usual. \nI wonder if I've been changed in the night? Let me think: was I the \nsame when I got up this morning? I almost think I can remember feeling \na little different. But if I'm not the same, the next question is, Who \nin the world am I? Ah, that's the great puzzle!\" And she began \nthinking over all the children she knew that were of the same age as \nherself, to see if she could have been changed for any of them. \n \n\"I'm sure I'm not Ada,\" she said, \"for her hair goes in such long \nringlets, and mine doesn't go in ringlets at all; and I'm sure I can't \nbe Mabel, for I know all sorts of things, and she, oh! she knows such a \nvery little! Besides, she's she, and I'm I, and—oh dear, how \npuzzling it all is! I'll try if I know all the things I used to know. \nLet me see: four times five is twelve, and four times six is thirteen, \nand four times seven is—oh dear! I shall never get to twenty at that \nrate! However, the Multiplication Table doesn't signify: let's try \nGeography. London is the capital of Paris, and Paris is the capital of \nRome, and Rome—no, that's all wrong, I'm certain! I must have been \nchanged for Mabel! I'll try and say 'How doth the little—'\" and she \ncrossed her hands on her lap as if she were saying lessons, and began \nto repeat it, but her voice sounded hoarse and strange, and the words \ndid not come the same as they used to do:— \n \n\"How doth the little crocodile \n Improve his shining tail, \nAnd pour the waters of the Nile \n On every golden scale! \n \n\"How cheerfully he seems to grin, \n How neatly spread his claws, \nAnd welcome little fishes in \n With gently smiling jaws!\" \n \n \n\"I'm sure those are not the right words,\" said poor Alice, and her eyes \nfilled with tears again as she went on, \"I must be Mabel after all, and \nI shall have to go and live in that poky little house, and have next to \nno toys to play with, and oh! ever so many lessons to learn! No, I've \nmade up my mind about it; if I'm Mabel, I'll stay down here! It'll be \nno use their putting their heads down and saying 'Come up again, dear!' \nI shall only look up and say 'Who am I then? Tell me that first, and \nthen, if I like being that person, I'll come up: if not, I'll stay down \nhere till I'm somebody else'—but, oh dear!\" cried Alice, with a sudden \nburst of tears, \"I do wish they would put their heads down! I am so \nvery tired of being all alone here!\" \n \nAs she said this she looked down at her hands, and was surprised to see \nthat she had put on one of the Rabbit's little white kid gloves while \nshe was talking. \"How can I have done that?\" she thought. \"I must be \ngrowing small again.\" She got up and went to the table to measure \nherself by it, and found that, as nearly as she could guess, she was \nnow about two feet high, and was going on shrinking rapidly: she soon \nfound out that the cause of this was the fan she was holding, and she \ndropped it hastily, just in time to avoid shrinking away altogether. \n \n\"That was a narrow escape!\" said Alice, a good deal frightened at the \nsudden change, but very glad to find herself still in existence; \"and \nnow for the garden!\" and she ran with all speed back to the little \ndoor: but, alas! the little door was shut again, and the little golden \nkey was lying on the glass table as before, \"and things are worse than \never,\" thought the poor child, \"for I never was so small as this \nbefore, never! And I declare it's too bad, that it is!\" \n \nAs she said these words her foot slipped, and in another moment, \nsplash! she was up to her chin in salt water. Her first idea was that \nshe had somehow fallen into the sea, \"and in that case I can go back by \nrailway,\" she said to herself. (Alice had been to the seaside once in \nher life, and had come to the general conclusion, that wherever you go \nto on the English coast you find a number of bathing machines in the \nsea, some children digging in the sand with wooden spades, then a row \nof lodging houses, and behind them a railway station.) However, she \nsoon made out that she was in the pool of tears which she had wept when \nshe was nine feet high. \n \n\"I wish I hadn't cried so much!\" said Alice, as she swam about, trying \nto find her way out. \"I shall be punished for it now, I suppose, by \nbeing drowned in my own tears! That will be a queer thing, to be \nsure! However, everything is queer to-day.\" \n \nJust then she heard something splashing about in the pool a little way \noff, and she swam nearer to make out what it was: at first she thought \nit must be a walrus or hippopotamus, but then she remembered how small \nshe was now, and she soon made out that it was only a mouse that had \nslipped in like herself. \n \n\"Would it be of any use, now,\" thought Alice, \"to speak to this mouse? \nEverything is so out-of-the-way down here, that I should think very \nlikely it can talk: at any rate, there's no harm in trying.\" So she \nbegan: \"O Mouse, do you know the way out of this pool? I am very tired \nof swimming about here, O Mouse!\" (Alice thought this must be the right \nway of speaking to a mouse: she had never done such a thing before, but \nshe remembered having seen in her brother's Latin Grammar, \"A mouse—of", "is_excerpt": false, "study_note": ""}], "include_full_text": true, "presentation": {"mode": "novel", "theme": "vintage", "cover_color": "#1f4d5c", "accent": "#c45c26", "paper": "", "paper_light": "", "paper_dark": "", "pattern": "none", "divider": "rule", "epigraph": "and what is the use of a book without pictures or conversations?", "modules": ["toc", "meta", "search", "chapters", "notes", "export", "dark", "print", "characters", "timeline"], "ui": "zh"}, "notice": "Public domain excerpt: Alice's Adventures in Wonderland, Lewis Carroll, 1865. / 公版节选：《爱丽丝梦游仙境》，刘易斯·卡罗尔，1865。", "quiz": [], "people": [{"name": "Alice", "note": "坐在姐姐身旁，嫌那本书没有图画和对白。白兔掏出怀表后，她追进兔洞，掉进深井，在大厅里用小钥匙看见花园，喝下写着 Drink me 的瓶子后缩到十英寸高，后来又变大，哭出一片泪池。"}, {"name": "White Rabbit", "note": "粉红眼睛，穿着有口袋的背心，掏出怀表说自己要迟到了。后来戴着白手套、拿着扇子回来，嘴里念着公爵夫人，看见爱丽丝就扔下手套和扇子跑掉。"}, {"name": "Dinah", "note": "爱丽丝的猫。掉下去的时候爱丽丝惦记它的牛奶，还问猫吃不吃蝙蝠。它没有出现在洞里。"}, {"name": "Mouse", "note": "滑进泪池的一只老鼠。爱丽丝游过去，用 O Mouse 跟它说话。这段节选停在这里。"}], "timeline": [{"when": "河岸", "note": "姐姐在看书。爱丽丝看见白兔掏出怀表。"}, {"when": "兔洞", "note": "爱丽丝跟着跳下去，掉进一口很深的井，经过写着 ORANGE MARMALADE 的空罐子。"}, {"when": "大厅", "note": "她落到枯叶上，追进一排灯照着的大厅。小金钥匙打开一扇约十五英寸高的门，门外是花园。"}, {"when": "Drink me", "note": "瓶子没有标毒药。她喝下去，缩到十英寸，又吃完了桌子下盒子里的蛋糕。"}, {"when": "泪池", "note": "她长到头顶着屋顶，哭出约四英寸深的泪池。白兔扔下手套和扇子跑掉。她缩进泪池，看见那只老鼠。"}]}</script>
+  <script>
+(function () {
+  const data = JSON.parse(document.getElementById("book-data").textContent);
+  const meta = data.metadata || {};
+  const pres = data.presentation || {};
+  const modules = new Set(pres.modules || []);
+  const root = document.documentElement;
+  const LIGHT_THEMES = new Set(["minimal", "academic", "vintage", "journal", "warm"]);
+  if (pres.cover_color) root.style.setProperty("--cover", pres.cover_color);
+  if (pres.accent) root.style.setProperty("--accent", pres.accent);
+  if (pres.pattern && pres.pattern !== "none") root.dataset.pattern = pres.pattern;
+
+  function nativeBrightness() {
+    const theme = pres.theme || root.dataset.theme || "";
+    return LIGHT_THEMES.has(theme) ? "light" : "dark";
+  }
+  function brightness() {
+    if (root.dataset.dark === "1") return "dark";
+    if (root.dataset.dark === "0") return "light";
+    return nativeBrightness();
+  }
+  function applySurface() {
+    const mode = brightness();
+    let color = "";
+    if (mode === "light" && pres.paper_light) color = pres.paper_light;
+    else if (mode === "dark" && pres.paper_dark) color = pres.paper_dark;
+    else if (pres.paper && mode === nativeBrightness()) color = pres.paper;
+    if (color) root.style.setProperty("--paper", color);
+    else root.style.removeProperty("--paper");
+  }
+  applySurface();
+
+  const STR = {
+    zh: {
+      brand: "书架上的这一本",
+      lang: "EN",
+      darkOn: "暗色",
+      darkOff: "亮色",
+      print: "打印",
+      export: "导出",
+      json: "笔记 JSON",
+      md: "笔记 Markdown",
+      html: "笔记 HTML",
+      caption: "点一下，书会打开",
+      captionOpen: "再点一下，把书合上",
+      search: "搜索章节",
+      toc: "目录",
+      words: "字",
+      study: "知识笔记",
+      studyFrom: "根据这一章整理，不是原文。",
+      excerpt: "这里只收了摘录。",
+      full: "这一章是完整正文。",
+      note: "这一章的笔记",
+      empty: "这一章没有可显示的文字。",
+      characters: "人物",
+      charactersHint: "人物由你来写。页面不会凭书名编造关系。",
+      timeline: "时间线",
+      timelineHint: "时间由你来记。页面不会自动排年表。",
+      glossary: "术语",
+      glossaryHint: "术语由你来记，并标上它来自哪一章。",
+      quiz: "自测",
+      quizHint: "各章的题写在该章下面。这里可以再加自己的题。",
+      entries: "词条",
+      add: "添加",
+      name: "名字",
+      noteField: "备注",
+      when: "时间",
+      term: "术语",
+      meaning: "解释",
+      chapter: "章节",
+      question: "题目",
+      correct: "正确答案 A-D",
+      check: "核对",
+      right: "对",
+      wrong: "再看一次",
+      noQuestion: "还没有题目。",
+    },
+    en: {
+      brand: "This book",
+      lang: "中文",
+      darkOn: "Dark",
+      darkOff: "Light",
+      print: "Print",
+      export: "Export",
+      json: "Notes JSON",
+      md: "Notes Markdown",
+      html: "Notes HTML",
+      caption: "Click the book to open it",
+      captionOpen: "Click again to close it",
+      search: "Search chapters",
+      toc: "Contents",
+      words: "words",
+      study: "Chapter notes",
+      studyFrom: "Compressed from this chapter, not a quotation.",
+      excerpt: "Excerpt only.",
+      full: "Full chapter text.",
+      note: "Notes for this chapter",
+      empty: "Nothing to show for this chapter.",
+      characters: "People",
+      charactersHint: "You write the people. This page does not invent a cast from the title.",
+      timeline: "Timeline",
+      timelineHint: "You write the dates. This page does not invent a chronology.",
+      glossary: "Terms",
+      glossaryHint: "You write the terms, and which chapter they came from.",
+      quiz: "Quiz",
+      quizHint: "Each chapter's questions sit under that chapter. Add your own here.",
+      entries: "Entries",
+      add: "Add",
+      name: "Name",
+      noteField: "Note",
+      when: "When",
+      term: "Term",
+      meaning: "Meaning",
+      chapter: "Chapter",
+      question: "Question",
+      correct: "Answer A-D",
+      check: "Check",
+      right: "Right",
+      wrong: "Look again",
+      noQuestion: "No questions yet.",
+    },
+  };
+
+  let lang = root.lang === "en" ? "en" : "zh";
+  const storedUi = safeGet("b2h-ui");
+  if (storedUi === "zh" || storedUi === "en") lang = storedUi;
+  function t(key) { return STR[lang][key]; }
+
+  const bookKey = storageId();
+  const bookBtn = document.getElementById("book");
+  const speech = document.getElementById("speech");
+  const caption = document.getElementById("book-caption");
+
+  function storageId() {
+    const raw = (meta.title || "") + "|" + (meta.author || "");
+    let hash = 0;
+    for (let i = 0; i < raw.length; i += 1) hash = (Math.imul(31, hash) + raw.charCodeAt(i)) | 0;
+    return "b2h-" + (hash >>> 0).toString(16);
+  }
+  function safeGet(key) {
+    try { return localStorage.getItem(key); } catch (err) { return null; }
+  }
+  function safeSet(key, value) {
+    try { localStorage.setItem(key, value); } catch (err) {}
+  }
+  function el(tag, text, className) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  }
+  function download(filename, mime, text) {
+    const blob = new Blob([text], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    link.click();
+    URL.revokeObjectURL(url);
+  }
+  function isDangling(line) {
+    return /^\[\d+\]$/.test(line) || /^\d{1,3}$/.test(line) || /^[。！？…、，；：）)」』"'“”\.]+$/.test(line) || line === "更多";
+  }
+  function paragraphs(text) {
+    const raw = String(text || "").replace(/\r\n/g, "\n");
+    const hasBlank = /\n\s*\n/.test(raw);
+    const lines = raw.split("\n").map((line) => line.trim()).filter(Boolean);
+    const out = [];
+    let index = 0;
+    while (index < lines.length) {
+      let line = lines[index];
+      if (/^[0-9A-Za-z]$/.test(line)) {
+        let end = index;
+        let token = "";
+        while (end < lines.length && /^[0-9A-Za-z]$/.test(lines[end])) {
+          token += lines[end];
+          end += 1;
+        }
+        if (end - index >= 3) {
+          line = token;
+          index = end - 1;
+          if (out.length && !/[。！？…」』]$/.test(out[out.length - 1])) {
+            const prev = out[out.length - 1];
+            out[out.length - 1] += (/[A-Za-z0-9]$/.test(prev) ? " " : "") + line;
+            index += 1;
+            continue;
+          }
+        }
+      }
+      if (/^\d+\.$/.test(line) && index + 1 < lines.length) {
+        line = line + " " + lines[index + 1];
+        index += 1;
+      }
+      if (/^[◆✦●◇○·•]+$/.test(line)) {
+        const marks = [line];
+        while (index + 1 < lines.length && /^[◆✦●◇○·•]+$/.test(lines[index + 1])) {
+          index += 1;
+          marks.push(lines[index]);
+        }
+        out.push(marks.join(" "));
+        index += 1;
+        continue;
+      }
+      if (out.length && isDangling(line)) {
+        out[out.length - 1] += (line === "更多" ? " " : "") + line;
+        index += 1;
+        continue;
+      }
+      const prev = out[out.length - 1] || "";
+      const wrapped = hasBlank && prev.length >= 48 && !/[\u4e00-\u9fff]/.test(prev) && !/[。！？…」』.!?]["')\]]*$/.test(prev);
+      if (wrapped) {
+        out[out.length - 1] += " " + line;
+        index += 1;
+        continue;
+      }
+      out.push(line);
+      index += 1;
+    }
+    return out;
+  }
+  function splitGlossary(text) {
+    const lines = String(text || "").replace(/\r\n/g, "\n").split("\n");
+    for (let index = 0; index < lines.length; index += 1) {
+      if (/^\[[^\d\]][^\]]*\]$/.test(lines[index].trim())) {
+        const window = lines.slice(index, index + 9).join("\n");
+        if (window.includes("更多")) {
+          return { prose: lines.slice(0, index).join("\n").trim(), glossary: lines.slice(index).join("\n").trim() };
+        }
+      }
+    }
+    return { prose: String(text || ""), glossary: "" };
+  }
+  function firstLine() {
+    const chapter = (data.chapters || []).find((item) => item.text && item.id !== "front" && item.title !== "书前");
+    if (!chapter) return meta.description || meta.title || "";
+    const clean = chapter.text.replace(/§\s*/g, "").replace(/\s+/g, " ").trim();
+    return clean.length > 180 ? clean.slice(0, 179).trim() + "…" : clean;
+  }
+  function noteKey(id) { return bookKey + ":note:" + id; }
+  function collectNotes() {
+    const notes = {};
+    document.querySelectorAll("textarea.note").forEach((area) => {
+      notes[area.dataset.id] = area.value;
+    });
+    return notes;
+  }
+
+  function paintChrome() {
+    root.lang = lang;
+    document.getElementById("brand").textContent = t("brand");
+    document.getElementById("lang").textContent = t("lang");
+    const darkOn = root.dataset.dark === "1";
+    document.getElementById("dark").textContent = darkOn ? t("darkOff") : t("darkOn");
+    document.getElementById("print").textContent = t("print");
+    document.getElementById("export").textContent = t("export");
+    document.getElementById("export-json").textContent = t("json");
+    document.getElementById("export-md").textContent = t("md");
+    document.getElementById("export-html").textContent = t("html");
+    document.getElementById("search").placeholder = t("search");
+    document.getElementById("search").setAttribute("aria-label", t("search"));
+    caption.textContent = bookBtn.classList.contains("is-open") ? t("captionOpen") : t("caption");
+    bookBtn.setAttribute("aria-label", caption.textContent);
+    document.getElementById("dark").classList.toggle("hidden", !modules.has("dark"));
+    document.getElementById("print").classList.toggle("hidden", !modules.has("print"));
+    document.getElementById("export-menu").classList.toggle("hidden", !modules.has("export"));
+    document.getElementById("searchbar").classList.toggle("hidden", !modules.has("search"));
+    document.getElementById("toc").classList.toggle("hidden", !modules.has("toc"));
+  }
+
+  function ornament(kind) {
+    const node = el("div", "", "ornament ornament-" + kind);
+    const mark = el("span", "", "mark");
+    if (kind === "flame") mark.textContent = "✦  ✦  ✦";
+    else if (kind === "dots") mark.textContent = "●   ●   ●";
+    else mark.textContent = "◇";
+    node.append(el("i", "", "arm"), mark, el("i", "", "arm right"));
+    return node;
+  }
+
+  function paintHero() {
+    document.getElementById("cover-title").textContent = meta.title || "";
+    document.getElementById("doc-title").textContent = meta.title || "";
+    const language = String(meta.language || "");
+    const bits = [meta.author, meta.year].filter(Boolean);
+    if (language && !/^[a-z]{2,3}([-_][A-Za-z0-9]+)*$/i.test(language)) bits.push(language);
+    document.getElementById("byline").textContent = bits.join(" · ");
+    document.getElementById("notice").textContent = data.notice || "";
+    const epigraph = document.getElementById("epigraph");
+    if (epigraph) {
+      epigraph.textContent = pres.epigraph || "";
+      epigraph.hidden = !pres.epigraph;
+      const oldMark = epigraph.previousElementSibling;
+      if (oldMark && oldMark.classList.contains("epigraph-mark")) oldMark.remove();
+      if (pres.epigraph && pres.divider && pres.divider !== "none") {
+        const mark = ornament(pres.divider);
+        mark.classList.add("epigraph-mark");
+        epigraph.before(mark);
+      }
+    }
+    document.getElementById("byline").classList.toggle("hidden", !modules.has("meta"));
+    if (data.cover && data.cover.base64) {
+      const img = document.createElement("img");
+      img.className = "cover-img";
+      img.alt = "";
+      img.src = "data:" + (data.cover.media_type || "image/jpeg") + ";base64," + data.cover.base64;
+      document.getElementById("front").prepend(img);
+      document.getElementById("cover-title").classList.add("hidden");
+    }
+    if (data.motif && data.motif.base64) {
+      const motif = document.createElement("img");
+      motif.className = "motif-img";
+      motif.alt = "";
+      motif.src = "data:" + (data.motif.media_type || "image/jpeg") + ";base64," + data.motif.base64;
+      document.getElementById("book-caption").before(motif);
+    }
+    speech.textContent = firstLine();
+  }
+
+  function paintChapters() {
+    const toc = document.getElementById("toc");
+    const content = document.getElementById("content");
+    toc.replaceChildren();
+    content.replaceChildren();
+    if (modules.has("toc")) {
+      toc.append(el("h2", t("toc")));
+    }
+    if (!modules.has("chapters")) return;
+    const chapters = data.chapters || [];
+    const openAt = Math.max(0, chapters.findIndex((item) => item.id !== "front" && item.title !== "书前"));
+    chapters.forEach((chapter, index) => {
+      if (index > 0 && pres.divider && pres.divider !== "none") {
+        content.append(ornament(pres.divider));
+      }
+      if (modules.has("toc")) {
+        const link = document.createElement("a");
+        link.href = "#" + chapter.id;
+        link.textContent = chapter.title;
+        toc.append(link);
+      }
+      const details = document.createElement("details");
+      details.className = "chapter";
+      details.id = chapter.id;
+      details.open = index === openAt;
+      const summary = document.createElement("summary");
+      summary.append(el("span", chapter.title));
+      summary.append(el("span", chapter.word_count + " " + t("words"), "count"));
+      details.append(summary);
+      const prose = el("div", "", "prose");
+      if (chapter.study_note) {
+        const study = el("div", "", "study");
+        study.append(el("p", t("study"), "excerpt-flag"));
+        study.append(el("p", t("studyFrom"), "hint"));
+        paragraphs(chapter.study_note).forEach((part) => study.append(el("p", part)));
+        details.append(study);
+      }
+      const flag = el("p", chapter.is_excerpt ? t("excerpt") : t("full"), "excerpt-flag");
+      prose.append(flag);
+      const split = splitGlossary(chapter.text);
+      const parts = paragraphs(split.prose);
+      if (!parts.length && !split.glossary) prose.append(el("p", t("empty")));
+      parts.forEach((part) => {
+        if (part.startsWith("§ ")) prose.append(el("h3", part.slice(2), "front-label"));
+        else prose.append(el("p", part));
+      });
+      if (split.glossary) {
+        const gloss = document.createElement("details");
+        gloss.className = "gloss";
+        gloss.append(el("summary", t("entries")));
+        paragraphs(split.glossary).forEach((part) => {
+          if (part.startsWith("§ ")) gloss.append(el("h3", part.slice(2), "front-label"));
+          else gloss.append(el("p", part));
+        });
+        prose.append(gloss);
+      }
+      details.append(prose);
+      if (modules.has("quiz")) {
+        const rows = (data.quiz || []).filter((row) => row.chapter === chapter.id);
+        if (rows.length) {
+          const block = el("div", "", "quiz-block");
+          block.append(el("h3", t("quiz")));
+          paintQuizRows(block, rows, chapter.id + "-", false);
+          details.append(block);
+        }
+      }
+      if (modules.has("notes")) {
+        const label = el("label", t("note"));
+        const area = document.createElement("textarea");
+        area.className = "note";
+        area.dataset.id = chapter.id;
+        area.value = safeGet(noteKey(chapter.id)) || "";
+        area.addEventListener("input", () => safeSet(noteKey(chapter.id), area.value));
+        label.append(area);
+        details.append(label);
+      }
+      content.append(details);
+    });
+  }
+
+  function mountRecords(titleKey, hintKey, storeKey, fields) {
+    const panel = el("section", "", "panel");
+    panel.append(el("h2", t(titleKey)));
+    panel.append(el("p", t(hintKey), "hint"));
+    const list = el("div", "", "record-list");
+    const form = document.createElement("form");
+    form.className = "record-form";
+    fields.forEach((field) => {
+      const label = el("label", t(field.label), "field");
+      const input = document.createElement("input");
+      input.name = field.name;
+      input.required = field.name !== "chapter";
+      label.append(input);
+      form.append(label);
+    });
+    form.append(el("button", t("add"), "btn primary"));
+    panel.append(list, form);
+    function read() {
+      try { return JSON.parse(safeGet(bookKey + ":" + storeKey) || "[]"); }
+      catch (err) { return []; }
+    }
+    function write(rows) { safeSet(bookKey + ":" + storeKey, JSON.stringify(rows)); }
+    function paintRow(row) {
+      const item = el("div", "", "record");
+      fields.forEach((field) => {
+        if (row[field.name]) item.append(el("div", row[field.name]));
+      });
+      return item;
+    }
+    function paint() {
+      list.replaceChildren();
+      const built = Array.isArray(data[storeKey]) ? data[storeKey] : [];
+      if (built.length) {
+        list.append(el("p", lang === "zh" ? "根据正文整理，不是原文。" : "Arranged from the chapters, not a quotation.", "hint"));
+        built.forEach((row) => list.append(paintRow(row)));
+      }
+      const mine = read();
+      if (mine.length) {
+        list.append(el("p", lang === "zh" ? "你加的" : "Yours", "hint"));
+        mine.forEach((row) => list.append(paintRow(row)));
+      }
+    }
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const row = {};
+      fields.forEach((field) => { row[field.name] = form.elements[field.name].value.trim(); });
+      const rows = read();
+      rows.push(row);
+      write(rows);
+      form.reset();
+      paint();
+    });
+    paint();
+    document.getElementById("content").append(panel);
+  }
+
+  function paintQuizRows(list, rows, namePrefix, showChapter) {
+    rows.forEach((row, index) => {
+      const item = el("div", "", "quiz-item");
+      const chapter = showChapter ? (data.chapters || []).find((item) => item.id === row.chapter) : null;
+      const where = chapter ? " · " + chapter.title : "";
+      item.append(el("p", (index + 1) + ". " + row.question + where));
+      ["a", "b", "c", "d"].forEach((letter) => {
+        const choice = el("label", "", "choice");
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = namePrefix + index;
+        radio.value = letter;
+        choice.append(radio, document.createTextNode(letter.toUpperCase() + ". " + row[letter]));
+        item.append(choice);
+      });
+      const result = el("p", "");
+      const check = el("button", t("check"), "btn");
+      check.type = "button";
+      check.addEventListener("click", () => {
+        const picked = item.querySelector("input:checked");
+        const good = picked && picked.value === String(row.answer || "").toLowerCase();
+        result.textContent = good ? t("right") : t("wrong");
+        result.className = good ? "ok" : "bad";
+      });
+      item.append(check, result);
+      list.append(item);
+    });
+  }
+
+  function mountQuiz() {
+    const panel = el("section", "", "panel");
+    panel.append(el("h2", t("quiz")));
+    panel.append(el("p", t("quizHint"), "hint"));
+    const list = el("div");
+    const form = document.createElement("form");
+    form.className = "quiz-form";
+    ["question", "a", "b", "c", "d", "answer"].forEach((name) => {
+      const label = el("label", name === "question" ? t("question") : (name === "answer" ? t("correct") : name.toUpperCase()), "field");
+      const input = document.createElement("input");
+      input.name = name;
+      input.required = true;
+      if (name === "answer") input.maxLength = 1;
+      label.append(input);
+      form.append(label);
+    });
+    form.append(el("button", t("add"), "btn primary"));
+    panel.append(list, form);
+    const key = bookKey + ":quiz";
+    function read() {
+      try { return JSON.parse(safeGet(key) || "[]"); } catch (err) { return []; }
+    }
+    function paint() {
+      list.replaceChildren();
+      const placed = new Set((data.chapters || []).map((chapter) => chapter.id));
+      const built = (data.quiz || []).filter((row) => !placed.has(row.chapter));
+      const mine = read();
+      if (!built.length && !mine.length && !(data.quiz || []).length) {
+        list.append(el("p", t("noQuestion"), "hint"));
+        return;
+      }
+      if (built.length) paintQuizRows(list, built, "built-", true);
+      if (mine.length) {
+        list.append(el("p", lang === "zh" ? "你加的题" : "Your questions", "hint"));
+        paintQuizRows(list, mine, "mine-", true);
+      }
+    }
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const row = {};
+      ["question", "a", "b", "c", "d", "answer"].forEach((name) => {
+        row[name] = form.elements[name].value.trim();
+      });
+      row.answer = row.answer.toLowerCase();
+      const rows = read();
+      rows.push(row);
+      safeSet(key, JSON.stringify(rows));
+      form.reset();
+      paint();
+    });
+    paint();
+    document.getElementById("content").append(panel);
+  }
+
+  function render() {
+    paintChrome();
+    paintChapters();
+    if (modules.has("characters")) {
+      mountRecords("characters", "charactersHint", "people", [
+        { name: "name", label: "name" },
+        { name: "note", label: "noteField" },
+      ]);
+    }
+    if (modules.has("timeline")) {
+      mountRecords("timeline", "timelineHint", "timeline", [
+        { name: "when", label: "when" },
+        { name: "note", label: "noteField" },
+      ]);
+    }
+    if (modules.has("glossary")) {
+      mountRecords("glossary", "glossaryHint", "terms", [
+        { name: "term", label: "term" },
+        { name: "meaning", label: "meaning" },
+        { name: "chapter", label: "chapter" },
+      ]);
+    }
+    if (modules.has("quiz")) mountQuiz();
+  }
+
+  bookBtn.addEventListener("click", () => {
+    const open = bookBtn.classList.toggle("is-open");
+    bookBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    speech.hidden = !open;
+    caption.textContent = open ? t("captionOpen") : t("caption");
+  });
+  document.getElementById("lang").addEventListener("click", () => {
+    lang = lang === "zh" ? "en" : "zh";
+    safeSet("b2h-ui", lang);
+    render();
+  });
+  document.getElementById("dark").addEventListener("click", () => {
+    root.dataset.dark = root.dataset.dark === "1" ? "0" : "1";
+    safeSet("b2h-dark", root.dataset.dark);
+    applySurface();
+    paintChrome();
+  });
+  document.getElementById("print").addEventListener("click", () => window.print());
+  document.getElementById("export").addEventListener("click", () => {
+    document.getElementById("export-menu").classList.toggle("open");
+  });
+  document.getElementById("searchbar").addEventListener("submit", (event) => event.preventDefault());
+  document.getElementById("search").addEventListener("input", (event) => {
+    const query = event.target.value.trim().toLowerCase();
+    document.querySelectorAll(".chapter").forEach((chapter) => {
+      const hit = !query || chapter.textContent.toLowerCase().includes(query);
+      chapter.classList.toggle("hidden", !hit);
+      if (hit && query) chapter.open = true;
+    });
+  });
+  document.getElementById("export-json").addEventListener("click", () => {
+    download(slug() + "-notes.json", "application/json", JSON.stringify({
+      title: meta.title,
+      notes: collectNotes(),
+    }, null, 2));
+  });
+  document.getElementById("export-md").addEventListener("click", () => {
+    const notes = collectNotes();
+    const lines = ["# " + (meta.title || "Notes"), ""];
+    (data.chapters || []).forEach((chapter) => {
+      lines.push("## " + chapter.title, "", notes[chapter.id] || "", "");
+    });
+    download(slug() + "-notes.md", "text/markdown", lines.join("\n"));
+  });
+  document.getElementById("export-html").addEventListener("click", () => {
+    const notes = collectNotes();
+    const body = (data.chapters || []).map((chapter) => {
+      return "<h2>" + escapeHtml(chapter.title) + "</h2><pre>" + escapeHtml(notes[chapter.id] || "") + "</pre>";
+    }).join("");
+    download(slug() + "-notes.html", "text/html", "<!DOCTYPE html><meta charset=\"utf-8\"><title>" + escapeHtml(meta.title || "") + "</title>" + body);
+  });
+  const chapterOpen = new Map();
+  window.addEventListener("beforeprint", () => {
+    document.querySelectorAll("details.chapter").forEach((node) => {
+      chapterOpen.set(node, node.open);
+      node.open = true;
+    });
+    document.querySelectorAll("textarea.note").forEach((area) => {
+      let printed = area.parentElement.querySelector(".notes-print");
+      if (!printed) {
+        printed = el("p", "", "notes-print");
+        area.after(printed);
+      }
+      printed.textContent = area.value;
+    });
+  });
+  window.addEventListener("afterprint", () => {
+    chapterOpen.forEach((wasOpen, node) => { node.open = wasOpen; });
+    chapterOpen.clear();
+  });
+  function slug() {
+    return (meta.title || "book").toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]+/gi, "-").replace(/^-|-$/g, "") || "book";
+  }
+  function escapeHtml(text) {
+    return String(text).replace(/[&<>]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[ch]));
+  }
+
+  paintHero();
+  render();
+})();
+
+  </script>
+</body>
+</html>
