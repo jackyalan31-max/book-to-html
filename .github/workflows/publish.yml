@@ -12,7 +12,8 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - run: python3 -m pip install --only-binary=:all: --require-hashes -r requirements-ci.lock
+      - run: |
+          python3 -m pip install --only-binary=:all: --require-hashes -r requirements-ci.lock
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: python3 web/build.py && test -s dist/jszip.min.js
       - run: |
