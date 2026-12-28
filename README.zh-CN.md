@@ -1,4 +1,21 @@
-# book-to-html
+# book-to-html · 2.0
+
+[打开在线制书室](https://jackyalan31-max.github.io/book-to-html/) · [试读《局外的灯塔》](https://jackyalan31-max.github.io/book-to-html/sample.html) · [English](README.md)
+
+1. 用新版浏览器打开网页，点击「选择 TXT / EPUB」。先看状态栏确认导入成功。
+2. 选择风格，点击「Aa 排版」调节字号、行距和插画。点击「沉浸」专心阅读。
+3. 点击「下载 HTML ↓」，用浏览器打开下载的文件。断网后也能切换六种风格、搜索和写笔记。
+
+书籍在本机解析。网页版提取 TXT 和未加密文字 EPUB 的正文，不保留原书图片、复杂表格或版式。文件上限 30 MB，最多 1500 章、300 万字符。网页与下载文件的阅读进度、笔记分别保存在当前浏览器，按书名、作者区分，同名同作者可能共用记录。重要笔记请单独导出。移动浏览器和文件预览器对本地存储与脚本的支持不同。
+
+如需 MOBI、AZW3、人物时间线或学习题库的预生成，请使用下方 Python 工作流。仅处理有权使用的内容，勿分享受版权保护的全文。
+
+[复古典藏](https://jackyalan31-max.github.io/book-to-html/style-0.png) · [极简主义](https://jackyalan31-max.github.io/book-to-html/style-1.png) · [赛博朋克](https://jackyalan31-max.github.io/book-to-html/style-2.png)  
+[东方水墨](https://jackyalan31-max.github.io/book-to-html/style-3.png) · [杂志特刊](https://jackyalan31-max.github.io/book-to-html/style-4.png) · [蓝调时刻](https://jackyalan31-max.github.io/book-to-html/style-5.png)  
+
+## Python
+
+`--theme vintage|minimal|cyber|ink|magazine|blue`
 
 把你已经拥有的一本书，做成一个离线打开的 HTML 页面。页面自带主题，封面上的书可以点开。笔记先留在浏览器里，需要时再导出。
 
@@ -79,3 +96,11 @@ python scripts/render_html.py --brief build/book/book.brief.json --output build/
 代码使用 MIT。文档使用 CC BY 4.0。详见 `LICENSE` 和 `DISCLAIMER.md`。
 
 English: [README.md](README.md).
+
+## Web build
+
+```sh
+npm install --no-save --ignore-scripts jszip@3.10.1
+python web/build.py
+python -m http.server --directory dist
+```

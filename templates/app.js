@@ -333,6 +333,7 @@
       if (modules.has("toc")) {
         const link = document.createElement("a");
         link.href = "#" + chapter.id;
+        link.onclick = () => { document.getElementById(chapter.id).open = true; };
         link.textContent = chapter.title;
         toc.append(link);
       }
@@ -343,7 +344,7 @@
       const summary = document.createElement("summary");
       summary.append(el("span", chapter.title));
       summary.append(el("span", chapter.word_count + " " + t("words"), "count"));
-      details.append(summary);
+      details.append(summary, el("div","","illustration"));
       const prose = el("div", "", "prose");
       if (chapter.study_note) {
         const study = el("div", "", "study");
@@ -638,4 +639,89 @@
 
   paintHero();
   render();
+
+  const byId=id=>document.getElementById(id);
+  const editions=['vintage','minimal','cyber','ink','magazine','blue'];
+  const defaults={look:editions.indexOf(pres.theme),size:19,leading:19,pictures:true};
+  let prefs={...defaults,...pres.reader};
+  try {Object.assign(prefs,JSON.parse(safeGet(bookKey+':reading')||'null'))} catch {}
+  if(!editions[prefs.look]) prefs.look=({academic:1,journal:4,tech:2,warm:0,dark:5})[pres.theme]??1;
+  byId('signature').textContent=meta.author||'BOOK  /  02';
+  const leave=el('button','','btn');
+  leave.id='leave';document.body.append(leave);
+  function labels(){
+    const zh=lang==='zh';
+    const names=zh?['复古典藏','极简主义','赛博朋克','东方水墨','杂志特刊','蓝调时刻']:
+      ['Vintage','Minimal','Cyberpunk','Ink wash','Magazine','Blue hour'];
+    byId('looks').replaceChildren(...names.map((name,i)=>{
+      const b=el('button',name,'btn');
+      b.setAttribute('aria-pressed',String(prefs.look===i));
+      b.onclick=()=>{
+        prefs.look=i;prefs.dark=Number([2,5].includes(i));
+        root.dataset.theme=editions[i];
+        for(const key of ['--cover','--accent','--paper'])root.style.removeProperty(key);
+        update();labels();paintChrome();
+      };
+      return b;
+    }));
+    for(const [id,cn,en] of [['settings','Aa 排版','Aa Type'],['focusMode','沉浸','Focus'],['leave','退出','Exit'],['sizeLabel','字号','Size'],['lineLabel','行距','Spacing'],['picLabel','主题插画','Artwork']])
+      byId(id).textContent=zh?cn:en;
+  }
+  function save(){
+    prefs.dark=Number(root.dataset.dark);
+    safeSet(bookKey+':reading',JSON.stringify(prefs));
+    window.readerSettings={...prefs};
+  }
+  function update(){
+    root.dataset.look=prefs.look;
+    root.dataset.dark=String(prefs.dark??Number([2,5].includes(prefs.look)));
+    root.style.setProperty('--size',prefs.size+'px');
+    root.style.setProperty('--leading',prefs.leading/10);
+    root.classList.toggle('noart',!prefs.pictures);
+    save();requestAnimationFrame(track);
+  }
+  for(const key of ['size','leading','pictures']){
+    const input=byId(key),check=key==='pictures';
+    input[check?'checked':'value']=prefs[key];
+    input.oninput=()=>{prefs[key]=check?input.checked:Number(input.value);update()};
+  }
+  byId('settings').onclick=()=>byId('prefs').hidden=!byId('prefs').hidden;
+  byId('lang').addEventListener('click',()=>{labels();requestAnimationFrame(track)});
+  byId('dark').addEventListener('click',save);
+  let current,ready=false,queued=false;
+  function focus(){
+    const y=current?.getBoundingClientRect().top;
+    root.classList.toggle('reading');
+    if(current)scrollBy(0,current.getBoundingClientRect().top-Math.min(100,y));
+    requestAnimationFrame(track);
+  }
+  byId('focusMode').onclick=leave.onclick=focus;
+  addEventListener('keydown',e=>{if(e.key==='Escape')root.classList.remove('reading')});
+  function track(){
+    queued=false;
+    const all=[...document.querySelectorAll('.chapter')];
+    const opened=all.filter(n=>n.open&&!n.classList.contains('hidden'));
+    current=opened.filter(n=>n.getBoundingClientRect().top<innerHeight*.45).pop()||opened[0];
+    if(!current)return;
+    const chapter=current.getBoundingClientRect(),index=all.indexOf(current);
+    const ratio=Math.max(0,Math.min(1,(innerHeight-chapter.top)/Math.max(1,chapter.height)));
+    const percent=Math.round(100*(index+ratio)/all.length);
+    byId('bar').value=percent;
+    byId('meterText').textContent=(lang==='zh'?'全书 ':'Book ')+percent+'%  ·  '+(index+1)+'/'+all.length+'  ·  '+(lang==='zh'?'本章 ':'Chapter ')+Math.round(ratio*100)+'%';
+    if(ready&&!byId('search').value) safeSet(bookKey+':position',JSON.stringify({index,offset:(80-chapter.top)/chapter.height,top:scrollY<5}));
+  }
+  function schedule(){if(!queued){queued=true;requestAnimationFrame(track)}}
+  ['scroll','resize','pagehide'].forEach(k=>addEventListener(k,schedule));
+  document.addEventListener('toggle',schedule,true);
+  labels();update();paintChrome();
+  addEventListener('load',()=>{
+    let pos;
+    try{pos=JSON.parse(safeGet(bookKey+':position'))}catch{}
+    const n=document.querySelectorAll('.chapter')[pos?.index];
+    if(n&&!pos.top&&!location.hash){
+      n.open=true;const box=n.getBoundingClientRect();
+      scrollBy(0,box.top+box.height*pos.offset-80);
+    }
+    ready=true;track();
+  });
 })();

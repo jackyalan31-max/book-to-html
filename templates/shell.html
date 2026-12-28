@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
   <title>__TITLE__</title>
   <style>
 __CSS__
@@ -19,6 +20,7 @@ __CSS__
 <body>
   <header class="topbar">
     <div class="brand" id="brand"></div>
+    <div class="top-actions"><button class="btn" id="settings">Aa</button><button class="btn" id="focusMode">⛶</button></div>
     <div class="top-actions">
       <button class="btn" id="lang" type="button"></button>
       <button class="btn" id="dark" type="button"></button>
@@ -33,6 +35,13 @@ __CSS__
       </div>
     </div>
   </header>
+  <div id="prefs" hidden>
+    <label><span id="sizeLabel"></span><input type="range" min="15" max="30" id="size"></label>
+    <label><span id="lineLabel"></span><input type="range" min="14" max="26" id="leading"></label>
+    <label><input type="checkbox" id="pictures"><span id="picLabel"></span></label>
+  </div>
+  <div id="looks"></div>
+  <div id="meter"><span id="meterText"></span><progress max="100" id="bar"></progress></div>
   <div class="wrap">
     <section class="hero">
       <div>
@@ -41,7 +50,7 @@ __CSS__
             <span class="spine-edge"></span>
             <span class="pages"></span>
             <span class="front" id="front">
-              <em class="cover-title" id="cover-title"></em>
+              <em class="cover-title" id="cover-title"></em><small id="signature"></small>
             </span>
           </span>
         </button>
