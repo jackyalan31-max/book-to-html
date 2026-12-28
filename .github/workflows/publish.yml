@@ -1,60 +1,28 @@
-name: Book to HTML
+name: Resolve CI dependency locks
 on:
   push:
-    branches: [main, release/v2.0.0]
-  workflow_dispatch:
-permissions:
-  contents: read
+    branches: [ci/resolve-pins]
+permissions: {}
 jobs:
-  test:
-    runs-on: ubuntu-latest
+  resolve:
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - run: pip install ebooklib beautifulsoup4
-      - run: npm install --no-save --ignore-scripts jszip@3.10.1 playwright@1.56.1
-      - run: python web/build.py && test -s dist/jszip.min.js
       - run: |
-          python -m http.server 8022 --directory dist --bind 127.0.0.1 &
-          node tests/web.cjs
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-      - uses: actions/upload-artifact@v4
-        with:
-          name: reader
-          path: dist/sample.html
-  release:
-    needs: test
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: reader
-      - env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if ! gh release view v2.0.0 --repo "$GITHUB_REPOSITORY"; then
-            gh release create v2.0.0 sample.html --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Book to HTML 2.0 · 六种阅读风格" --notes "Local TXT and unencrypted text EPUB converter, six offline styles, reading progress and focus mode. https://jackyalan31-max.github.io/book-to-html/"
-          fi
-  pages:
-    needs: test
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.publish.outputs.page_url }}
-    steps:
-      - uses: actions/configure-pages@v5
-        with:
-          enablement: true
-      - id: publish
-        uses: actions/deploy-pages@v4
+          set -eu
+          for mode in small book; do
+            mkdir "$mode"
+            cd "$mode"
+            echo '{"name":"site-checks","version":"1.0.0","private":true}' > package.json
+            deps=playwright@1.56.1
+            if [ "$mode" = book ]; then deps="$deps jszip@3.10.1"; fi
+            npm install --ignore-scripts --save-exact --package-lock-only --no-audit $deps
+            echo "LOCK-$mode $(gzip -c package-lock.json | base64 -w0)"
+            cd ..
+          done
+          python3 -m pip download --only-binary=:all: ebooklib beautifulsoup4 -d wheels
+          python3 - <<'PY'
+          import glob,hashlib,os
+          for f in glob.glob('wheels/*'):
+              pkg,v=os.path.basename(f).split('-')[:2]
+              print('PIN',pkg+'=='+v,'--hash=sha256:'+hashlib.sha256(open(f,'rb').read()).hexdigest())
+          PY
