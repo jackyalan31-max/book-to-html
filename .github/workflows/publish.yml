@@ -7,32 +7,35 @@ permissions:
   contents: read
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - run: pip install ebooklib beautifulsoup4
-      - run: npm install --no-save --ignore-scripts jszip@3.10.1 playwright@1.56.1
-      - run: python web/build.py && test -s dist/jszip.min.js
+      - run: python3 -m pip install --only-binary=:all: --require-hashes -r requirements-ci.lock
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: python3 web/build.py && test -s dist/jszip.min.js
       - run: |
           python -m http.server 8022 --directory dist --bind 127.0.0.1 &
           node tests/web.cjs
-      - uses: actions/upload-pages-artifact@v3
+      - run: tar --format=gnu --dereference --hard-dereference -cf "$RUNNER_TEMP/artifact.tar" -C dist .
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          path: dist
-      - uses: actions/upload-artifact@v4
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: reader
           path: dist/sample.html
   release:
     needs: test
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: reader
       - env:
@@ -44,7 +47,7 @@ jobs:
   pages:
     needs: test
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
       pages: write
@@ -53,8 +56,6 @@ jobs:
       name: github-pages
       url: ${{ steps.publish.outputs.page_url }}
     steps:
-      - uses: actions/configure-pages@v5
-        with:
-          enablement: true
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
       - id: publish
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
