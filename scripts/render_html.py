@@ -33,8 +33,8 @@ MODES = {
         "dark", "print", "glossary", "quiz", "characters", "timeline",
     ],
 }
-THEMES = {"minimal", "academic", "vintage", "journal", "tech", "warm", "dark"}
-DARK_THEMES = {"tech", "dark"}
+THEMES = {"ink", "blue", "cyber", "magazine", "minimal", "academic", "vintage", "journal", "tech", "warm", "dark"}
+DARK_THEMES = {"tech", "dark", "blue", "cyber"}
 
 
 def sibling(brief: Path, kind: str) -> Path:
@@ -51,6 +51,14 @@ def html_escape(text: str) -> str:
         .replace(">", "&gt;")
         .replace('"', "&quot;")
     )
+
+
+def reader_css():
+    css = CSS.read_text(encoding="utf-8")
+    for i in range(6):
+        image = base64.b64encode((ROOT / "art" / f"{i}.webp").read_bytes()).decode()
+        css += f'\nhtml[data-look="{i}"] {{ --art: url("data:image/webp;base64,{image}"); }}'
+    return css
 
 
 def main() -> None:
@@ -211,13 +219,14 @@ def main() -> None:
     dark = "1" if theme in DARK_THEMES else "0"
     html = (
         SHELL.read_text(encoding="utf-8")
-        .replace("__TITLE__", title)
+        
         .replace("__THEME__", theme)
         .replace("__MODE__", mode)
         .replace("__DARK__", dark)
         .replace("__UI__", args.ui)
-        .replace("__CSS__", CSS.read_text(encoding="utf-8"))
+        .replace("__CSS__", reader_css())
         .replace("__JS__", JS.read_text(encoding="utf-8"))
+        .replace("__TITLE__", title.replace("_", "&#95;"))
         .replace("__BOOK_JSON__", blob)
     )
     out = Path(args.output)

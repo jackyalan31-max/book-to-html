@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src 'self' blob:; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Book to HTML · 离线制书室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101d30;color:#fbf2dd;font:14px system-ui;display:flex;flex-direction:column;height:100vh;height:100dvh}
+header{display:flex;gap:12px;align-items:center;padding:14px 4vw;border-bottom:1px solid #ffffff28}
+h1{font:normal 26px Georgia;margin:0;letter-spacing:-1px}small{font:11px system-ui;color:#e8be89;letter-spacing:2px}
+#msg{flex:1;text-align:center;color:#c5d5e8;font-size:13px;overflow-wrap:anywhere}
+button,label{font:inherit;cursor:pointer;background:none;border:1px solid #ffffff55;color:inherit;padding:10px 16px;border-radius:8px}
+label{background:#ffdfae;color:#172234;font-weight:650;position:relative}input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+label:focus-within,button:hover{outline:2px solid white}button:disabled{opacity:.45}
+iframe{width:100%;flex:1;min-height:0;border:0}
+@media(max-width:840px){header{flex-wrap:wrap;gap:6px;padding:9px}h1{font-size:20px;flex:1}small{display:none}label,button{padding:8px;font-size:12px}#msg{order:5;flex-basis:100%;font-size:11px}}
+</style></head><body>
+<header><h1>Book to HTML <small>02 / 离线制书室</small></h1>
+<div id="msg" role="status">正在加载试读…</div>
+<label>选择 TXT / EPUB<input type="file" id="file" accept=".txt,.epub" aria-label="选择 TXT 或 EPUB"></label>
+<button id="save" disabled>下载 HTML ↓</button></header>
+<iframe title="阅读预览" id="preview"></iframe>
+<script src="jszip.min.js"></script><script src="reader.js"></script><script src="convert.js"></script>
+</body></html>

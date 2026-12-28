@@ -1,4 +1,21 @@
-# book-to-html
+# book-to-html · 2.0
+
+[Make a book](https://jackyalan31-max.github.io/book-to-html/) · [Read the sample](https://jackyalan31-max.github.io/book-to-html/sample.html) · [中文](README.zh-CN.md)
+
+1. Choose a TXT or unencrypted text EPUB in a modern browser. Check the import status.
+2. Pick one of six looks. Adjust type, spacing and artwork, or enter focus mode.
+3. Download the HTML and open it offline in a browser. The six looks travel with the file.
+
+Conversion runs locally. The browser extracts text, omitting original images and complex layout. Limits are 30 MB, 1,500 chapters and 3 million characters. Notes and progress are browser-local, keyed by title and author. Matching titles and authors can share state. Export important notes separately. Preview and downloaded files have separate storage. Mobile viewers may limit scripting or storage.
+
+Use the Python workflow below for MOBI, AZW3, prebuilt study questions and character timelines. Only convert authorized material. Do not distribute copyrighted full text.
+
+[Vintage](https://jackyalan31-max.github.io/book-to-html/style-0.png) · [Minimal](https://jackyalan31-max.github.io/book-to-html/style-1.png) · [Cyberpunk](https://jackyalan31-max.github.io/book-to-html/style-2.png)  
+[Ink-wash](https://jackyalan31-max.github.io/book-to-html/style-3.png) · [Magazine](https://jackyalan31-max.github.io/book-to-html/style-4.png) · [Blue-hour](https://jackyalan31-max.github.io/book-to-html/style-5.png)  
+
+## Python
+
+`--theme vintage|minimal|cyber|ink|magazine|blue`
 
 Turn a book file you already have into one offline HTML page. The page opens in a browser, carries its own theme, and gives that book a cover you can click. Notes stay in the browser until you export them.
 
@@ -84,3 +101,11 @@ Spaced repetition, cover-color sampling, and an Obsidian year shelf. Encrypted K
 Code: MIT. Documentation: CC BY 4.0. Details are in `LICENSE` and `DISCLAIMER.md`.
 
 中文说明见 [README.zh-CN.md](README.zh-CN.md)。
+
+## Web build
+
+```sh
+npm install --no-save --ignore-scripts jszip@3.10.1
+python web/build.py
+python -m http.server --directory dist
+```
